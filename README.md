@@ -1,5 +1,9 @@
 # auditoria-skills
 
+> **English summary.** A pre-installation security audit protocol for Claude Code skills, MCP servers and GitHub repositories. Before you install anything new, the agent runs 9 critical checks (original upstream vs. fork, author history, typosquatting, README vs. actual code, obfuscated code, clean configs such as `.mcp.json` / `CLAUDE.md` / CI workflows, proportional permissions, unjustified `sudo`, community reputation) and, in full mode, 11 more (organic stars, real contributors, pinned dependencies, `enableAllProjectMcpServers` disabled — CVE-2025-59536, VirusTotal on binaries, suspicious external IPs, `SECURITY.md`…). It ends with a risk level (LOW / MEDIUM / HIGH / CRITICAL), lets the user decide, and keeps a local history of every audit. It never installs anything itself. Install: copy `auditoria-skills/` into `~/.claude/skills/`. The protocol is written in Spanish; Claude follows it in any language. MIT licensed.
+
+---
+
 Protocolo de auditoría de seguridad **pre-instalación** para skills de Claude Code, servidores MCP y repositorios de GitHub. Se activa antes de instalar algo nuevo, para detectar malware, typosquatting o repos maliciosos antes de que toquen tu sistema.
 
 Complementa a herramientas de protección en runtime (como mcp-sentinel, que vigila después de instalar): esta skill actúa **antes**.
@@ -44,6 +48,13 @@ Resumen ejecutivo con nivel de riesgo (BAJO/MEDIO/ALTO/CRÍTICO). El usuario dec
 ## Estructura
 
 ```
-auditoria-skills/
-└── SKILL.md   ← el protocolo completo
+.
+├── auditoria-skills/
+│   └── SKILL.md   ← el protocolo completo
+├── LICENSE
+└── SECURITY.md
 ```
+
+## Licencia
+
+MIT — ver [`LICENSE`](LICENSE).
